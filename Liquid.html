@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyoto Design by Mauricio - Logos Criativos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind (para fontes) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeInUp': 'fadeInUp 0.8s ease-out forwards',
+                        'pulseGlow': 'pulseGlow 2.5s infinite ease-in-out',
+                        'subtleFloat': 'subtleFloat 6s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        'fadeInUp': {
+                            'from': { opacity: '0', transform: 'translateY(25px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'pulseGlow': {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 15px rgba(168, 85, 247, 0.4), 0 0 5px rgba(192, 132, 252, 0.3)',
+                                transform: 'scale(1)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 30px rgba(168, 85, 247, 0.8), 0 0 10px rgba(192, 132, 252, 0.6)',
+                                transform: 'scale(1.02)'
+                            },
+                        },
+                        'subtleFloat': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos Globais e Efeito de "Luz e Sombra" -->
+    <style>
+        /* Importa a fonte Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fundo escuro premium */
+            background-color: #050505;
+            
+            /* Efeito de LUZ: 
+               Um gradiente radial suave no topo para dar um "brilho" 
+               e outro no canto para profundidade. */
+            background-image: radial-gradient(at 10% 10%, hsla(275, 60%, 20%, 0.3) 0px, transparent 50%),
+                              radial-gradient(at 90% 90%, hsla(230, 70%, 25%, 0.25) 0px, transparent 50%);
+        }
+
+        /* Garante que as animações 'fadeInUp' comecem escondidas */
+        .animate-fadeInUp {
+            opacity: 0;
+        }
+
+        /* Efeito de "vidro fosco" (Glassmorphism) para os cards */
+        .glass-card {
+            /* Fundo semitransparente */
+            background-color: rgba(255, 255, 255, 0.05);
+            
+            /* O Efeito de "Borrão" (blur) */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            
+            /* Borda sutil para definir o card */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            
+            /* Sombra suave para profundidade */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-200 antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- ===== HEADER (com efeito de blur) ===== -->
+    <header class="fixed w-full top-0 z-50">
+        <nav class="bg-black/30 backdrop-blur-lg border-b border-gray-800/50">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="text-2xl font-bold text-white tracking-tight">
+                    Kyoto <span class="text-purple-400">Design</span>
+                </div>
+                <div class="flex space-x-6 text-sm md:text-base">
+                    <a href="#sobre" class="hover:text-purple-400 transition-colors duration-300">Sobre</a>
+                    <a href="#portfolio" class="hover:text-purple-400 transition-colors duration-300">Portfólio</a>
+                    <a href="#contato" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-purple-500/30">
+                        Contato
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="overflow-x-hidden">
+
+        <!-- ===== SEÇÃO HERO ===== -->
+        <section class="min-h-screen flex items-center justify-center text-center pt-24 pb-16 px-6 relative">
+            <div class="max-w-3xl mx-auto">
+                <!-- Animação de entrada -->
+                <div class="animate-fadeInUp" style="animation-delay: 0.1s;">
+                    <h2 class="text-lg font-semibold text-purple-400 uppercase tracking-widest">
+                        Kyoto Design by Mauricio
+                    </h2>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mt-4 mb-6 leading-tight">
+                        Transformando Paixão em <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Logos</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-xl mx-auto mb-10">
+                        Há 7 meses, comecei por hobby. Hoje, crio identidades visuais únicas, com paixão e dedicação de um entusiasta autodidata.
+                    </p>
+                </div>
+                
+                <!-- Botão com Animação de Pulso/Brilho -->
+                <div class="animate-fadeInUp" style="animation-delay: 0.3s;">
+                    <a href="#portfolio" class="inline-block bg-purple-600 text-white text-lg font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-2xl animate-pulseGlow hover:scale-105">
+                        Conheça meus trabalhos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO O QUE EU OFEREÇO (ANTIGO PORTFÓLIO) ===== -->
+        <section id="portfolio" class="py-24 px-6 bg-gray-900/40">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-16 animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <h2 class="text-4xl font-bold text-white mb-4">O que eu ofereço</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">Como autodidata, foco em criar designs limpos e modernos. Mesmo sem projetos formais, posso te ajudar com:</p>
+                </div>
+
+                <!-- Grid de Serviços (Substituindo o portfólio) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Serviço 1: Logos -->
+                    <div class="glass-card rounded-2xl p-8 transform transition-all duration-300 hover:scale-105 hover:shadow-purple-500/20 animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <h3 class="text-2xl font-bold text-white mb-4">Logotipos</h3>
+                        <p class="text-gray-300">
+                            Criação de logotipos únicos para sua marca, negócio ou projeto pessoal, feitos com base nas suas ideias.
+                        </p>
+                    </div>
+
+                    <!-- Serviço 2: Identidade Visual -->
+                    <div class="glass-card rounded-2xl p-8 transform transition-all duration-300 hover:scale-105 hover:shadow-purple-500/20 animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <h3 class="text-2xl font-bold text-white mb-4">Identidade Visual</h3>
+                        <p class="text-gray-300">
+                            Definição de paleta de cores, fontes e estilo para que sua marca tenha uma cara consistente e profissional.
+                        </p>
+                    </div>
+
+                    <!-- Serviço 3: Mídia Social -->
+                    <div class="glass-card rounded-2xl p-8 transform transition-all duration-300 hover:scale-105 hover:shadow-purple-500/20 animate-fadeInUp" style="animation-delay: 0.8s;">
+                        <h3 class="text-2xl font-bold text-white mb-4">Mídia Social</h3>
+                        <p class="text-gray-300">
+                            Design de ícones de perfil, banners simples e templates para posts no Instagram, ajudando a destacar seu conteúdo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SEÇÃO CONTATO (CALL TO ACTION) ===== -->
+        <section id="contato" class="py-32 px-6 text-center">
+            <div class="container mx-auto max-w-2xl animate-fadeInUp" style="animation-delay: 0.2s;">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    Vamos criar algo incrível juntos?
+                </h2>
+                <p class="text-lg text-gray-400 mb-10">
+                    Seja para um novo negócio ou para dar uma cara nova à sua marca, estou pronto para transformar sua ideia em realidade.
+                </p>
+                
+                <!-- Botão de Contato (Email) -->
+                <!-- Lembre-se de trocar "seu-email-aqui@gmail.com" pelo seu email real -->
+                <a href="mailto:Kyoto.DesignBrasil@gmail.com?subject=Interesse em Logo - Kyoto Design" 
+                   class="inline-block bg-gradient-to-r from-purple-500 to-pink-500 text-white text-lg font-bold px-10 py-4 rounded-full transition-all duration-300 shadow-2xl hover:shadow-purple-400/40 hover:scale-105 transform">
+                    Me mande uma ideia
+                </a>
+
+                <!-- Preço Adicionado -->
+                <p class="text-lg text-gray-400 mt-8 animate-fadeInUp" style="animation-delay: 0.4s;">
+                    Orçamentos a partir de <span class="font-bold text-purple-300">R$ 5,00</span>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== BOTÃO FLUTUANTE "CONTRATE-ME" ===== -->
+    <button id="hire-me-btn" 
+            class="fixed bottom-8 right-8 z-40 glass-card px-6 py-3 rounded-full text-white font-bold text-lg 
+                   shadow-lg hover:shadow-purple-500/30 hover:scale-105 transition-all duration-300
+                   border border-purple-400/50 hover:bg-purple-500/20">
+        Contrate-me
+    </button>
+
+    <!-- ===== MODAL DE CONTATO (A "Janelinha") ===== -->
+    <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 hidden">
+        
+        <!-- Overlay com Desfoque -->
+        <div id="modal-overlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        
+        <!-- Conteúdo do Modal (Janelinha com Efeito de Vidro) -->
+        <div class="glass-card rounded-2xl p-8 md:p-12 z-10 max-w-md w-full animate-fadeInUp" style="animation-delay: 0.1s;">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">Contato</h2>
+            
+            <div class="space-y-5">
+                <!-- Número de Telefone -->
+                <div>
+                    <p class="text-sm font-semibold text-purple-300 uppercase">Telefone / WhatsApp</p>
+                    <p class="text-xl font-bold text-white tracking-wider">+55 (48) 99905-0366</p>
+                </div>
+
+                <!-- Instagram -->
+                <div>
+                    <p class="text-sm font-semibold text-purple-300 uppercase">Instagram</p>
+                    <p class="text-xl font-bold text-white">Kyoto.Design</p>
+                </div>
+            </div>
+
+            <!-- Botão de Fechar -->
+            <button id="close-modal-btn" 
+                    class="w-full mt-8 bg-purple-600 text-white px-4 py-3 rounded-full font-semibold hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-purple-500/30">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-10 px-6 border-t border-gray-800/50">
+        <div class="container mx-auto text-center text-gray-500">
+            <p>&copy; 2025 Kyoto Design by Mauricio. Todos os direitos reservados.</p>
+            <p class="text-sm mt-2">Criado com paixão e código.</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT para o MODAL ===== -->
+    <script>
+        // Espera o documento carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            const hireMeBtn = document.getElementById('hire-me-btn');
+            const contactModal = document.getElementById('contact-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalOverlay = document.getElementById('modal-overlay');
+
+            // Função para abrir o modal
+            const openModal = () => {
+                contactModal.classList.remove('hidden');
+            };
+
+            // Função para fechar o modal
+            const closeModal = () => {
+                contactModal.classList.add('hidden');
+            };
+
+            // Event Listeners
+            hireMeBtn.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', closeModal); // Fecha se clicar fora
+        });
+    </script>
+
+</body>
+</html>
